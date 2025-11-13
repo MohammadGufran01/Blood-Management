@@ -1,0 +1,138 @@
+/* General Body */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1e0c5;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.navbar {
+    background-color: #71816d !important;
+    color: white;
+}
+
+.navbar a {
+    color: white !important;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: #c9b79c !important;
+}
+
+/* Cards (Forms & Dashboard) */
+.card, .card-bloodify {
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: #c9b79c;
+    color: #fff;
+}
+
+.card-bloodify {
+    background: linear-gradient(135deg, #71816d, #c9b79c);
+}
+
+/* Buttons */
+.btn-bloodify {
+    background-color: #71816d;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-bloodify:hover {
+    background-color: #c9b79c;
+    color: #71816d;
+}
+
+/* Tables */
+.table-bloodify {
+    background-color: #71816d;
+}
+
+.table-bloodify th {
+    background-color: #71816d;
+    color: white;
+    font-weight: 600;
+}
+
+.table-bloodify td {
+    background-color: #f1e0c5;
+    color: #333;
+}
+
+/* Form Inputs */
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #71816d;
+}
+
+.form-control:focus {
+    border-color: #c9b79c;
+    box-shadow: 0 0 5px rgba(113, 129, 109, 0.5);
+}
+
+/* Headings */
+h2, h3, h4 {
+    color: #71816d;
+}
+
+/* Footer */
+.footer {
+    background-color: #71816d;
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .card, .card-bloodify {
+        margin: 10px;
+    }
+    .btn-bloodify {
+        width: 100%;
+    }
+}
+
+
+/* Dashboard Cards */
+.card-dashboard {
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-dashboard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.donor-card { background-color: #f1e0c5; color: #333; }
+.recipient-card { background-color: #c9b79c; color: #fff; }
+.hospital-card { background-color: #71816d; color: #fff; }
+.bloodbank-card { background-color: #f1e0c5; color: #333; }
+
+.card-count {
+    font-size: 2.5rem;
+    margin: 10px 0;
+}
+
+/* Buttons inside cards */
+.card-dashboard .btn-light {
+    font-weight: bold;
+    color: #333;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 6px;
+    text-decoration: none;
+}
+.card-dashboard .btn-light:hover {
+    background-color: rgba(255,255,255,1);
+} *
+

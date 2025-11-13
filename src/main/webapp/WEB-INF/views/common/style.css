@@ -1,0 +1,72 @@
+/* ===========================
+   Global Styles
+=========================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1e0c5;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===========================
+   Navbar
+=========================== */
+.bloodify-navbar {
+    background-color: #c9b79c;
+}
+
+.bloodify-navbar .navbar-brand {
+    color: #fff !important;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.bloodify-navbar .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.bloodify-navbar .nav-link:hover {
+    color: #71816d !important;
+}
+
+/* ===========================
+   Footer
+=========================== */
+.bloodify-footer {
+    background-color: #c9b79c;
+    color: #fff;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+.btn-bloodify {
+    background-color: #71816d;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+.btn-bloodify:hover {
+    background-color: #5c6a59;
+    color: #fff;
+}
+
+/* ===========================
+   Card Styling
+=========================== */
+.card {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #71816d;
+    font-weight: 600;
+}
