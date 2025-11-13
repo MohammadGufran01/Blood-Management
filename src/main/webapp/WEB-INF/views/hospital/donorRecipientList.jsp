@@ -70,13 +70,40 @@
 		            <td>${donation.bloodGroup}</td>
 		            <td>${donation.units}</td>
 		            <td>${donation.donationCenter}</td>
-		            <td>Pending</td>
+		            <td>${donation.status}</td>
 		            <td>
-		              <form action="<c:url value='/hospital/acceptDonor'/>" method="post">
-		                <input type="hidden" name="donorId" value="${donation.id}">
-						<input type="hidden" name="status" value="ACCEPTED">
-		                <button type="submit" class="btn btn-sm btn-success">Accept</button>
-		              </form>
+		              <c:choose>
+
+		                
+		                <c:when test="${donation.status == 'PENDING'}">
+		                  <form action="<c:url value='/hospital/acceptDonor'/>" method="post">
+		                    <input type="hidden" name="donorId" value="${donation.id}">
+		                    <input type="hidden" name="status" value="ACCEPTED">
+		                    <button type="submit" class="btn btn-sm btn-success">Accept</button>
+		                  </form>
+		                </c:when>
+
+		                
+		                <c:when test="${donation.status == 'ACCEPTED'}">
+		                  <span class="badge bg-success">Accepted</span>
+		                  <form action="<c:url value='/hospital/confirmDonor'/>" method="post" class="mt-1">
+		                    <input type="hidden" name="donorId" value="${donation.id}">
+		                    <input type="hidden" name="status" value="CONFIRMED">
+		                    <button type="submit" class="btn btn-sm btn-primary">Confirm</button>
+		                  </form>
+		                </c:when>
+
+		               
+		                <c:when test="${donation.status == 'CONFIRMED'}">
+		                  <span class="badge bg-primary">Confirmed</span>
+		                </c:when>
+
+		               
+		                <c:otherwise>
+		                  <span class="text-muted">Unknown</span>
+		                </c:otherwise>
+
+		              </c:choose>
 		            </td>
 		          </tr>
 		        </c:forEach>
@@ -91,6 +118,7 @@
 		      </c:otherwise>
 		    </c:choose>
 		  </tbody>
+
         </table>
       </div>
     </div>

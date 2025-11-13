@@ -31,5 +31,9 @@ public class DonotionRequest {
 		List<DonationRequest> byUser = (List<DonationRequest>) donoationRespsitory2.findByDonationCenterId(id);
 		return byUser;
 	}
+
+	public void updateStatus(Long id, String status) {
+		donationInter.updateDonationRequestById(id,status);
+	}
 	
 }

@@ -32,7 +32,10 @@ public class UserController {
 	
 	@Autowired 
 	DonationRequestRepository	donationRequestRepository;
-
+	
+	@Autowired
+	private DonotionRequest  donotionRequest;
+		
 	@Autowired
 	public void setUserService(UserService userService) {
 		this.userService = userService;
@@ -107,6 +110,14 @@ public class UserController {
 		redirectAttributes.addFlashAttribute("type", "success");
 		return "/common/profile";
 	}
+	
+	@PostMapping("/acceptDonor")
+	public String acceptDonor(@RequestParam("donorId") Long id ,@RequestParam("status") String status) {
+		donotionRequest.updateStatus(id,status);
+		return null;
+	}
+	
+
 	
 //	@PostMapping("/donationRequest")
 //	public String donationRequest(@ModelAttribute DonationRequest donationRequest, HttpSession session,

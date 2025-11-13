@@ -28,7 +28,7 @@ public class DonationRequest implements Serializable {
 
 	private boolean consent;
 
-	private String status = "PENDING";
+	private String status;
 
 	@ManyToOne(fetch = FetchType.EAGER)
 	@JoinColumn(name = "user_id", nullable = false)

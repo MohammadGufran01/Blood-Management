@@ -10,7 +10,7 @@
             <!-- Hidden fields -->
             <input type="hidden" name="donationCenter" value="${donationRequest.donationCenter}"/>
             <input type="hidden" name="donationCenterId" value="${donationRequest.donationCenterId}"/>
-
+			<input type="hidden" name="status" value="PENDING" > 
             <!-- Units -->
             <div class="mb-3">
                 <label class="form-label">Units (ml)</label>

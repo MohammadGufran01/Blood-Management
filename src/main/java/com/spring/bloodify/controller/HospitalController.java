@@ -135,6 +135,7 @@ public class HospitalController {
 		
 	@PostMapping("/acceptDonor")
 	public String acceptDonor(@RequestParam("donorId") Long id ,@RequestParam("status") String status) {
+		donotionRequest.updateStatus(id,status);
 		return null;
 	}
 	

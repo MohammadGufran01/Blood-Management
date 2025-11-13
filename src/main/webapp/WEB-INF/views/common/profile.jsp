@@ -10,6 +10,7 @@
         <div class="mb-3"><strong>Email:</strong> ${user.email}</div>
         <div class="mb-3"><strong>Role:</strong> ${user.role}</div>
         <div class="mb-3"><strong>City:</strong> ${user.city}</div>
+		<div class="mb-3"><strong>Contact No:</strong> ${user.contactNo}</div>
 
         <%-- Role-specific details --%>
         <c:choose>
@@ -35,16 +36,7 @@
                 </div>
             </c:when>
 
-            <%-- Hospital Details --%>
-            <c:when test="${user.role == 'ROLE_HOSPITAL'}">
-                <div class="mb-3"><strong>Contact Number:</strong> ${user.contactNo}</div>
-            </c:when>
-
-            <%-- Blood Bank Details --%>
-            <c:when test="${user.role == 'ROLE_BLOODBANK'}">
-                <div class="mb-3"><strong>Contact Number:</strong> ${roleEntity.contactNo}</div>
-            </c:when>
-        </c:choose>
+         </c:choose>
 
         <!-- Action Buttons -->
         <div class="text-center mt-4">
@@ -95,17 +87,7 @@
                                         </c:choose>
                                     </td>
                                     <td>
-                                        <c:choose>
-                                            <c:when test="${req.status == 'PENDING'}">
-                                                <span class="badge bg-warning text-dark">Pending</span>
-                                            </c:when>
-                                            <c:when test="${req.status == 'APPROVED'}">
-                                                <span class="badge bg-success">Approved</span>
-                                            </c:when>
-                                            <c:when test="${req.status == 'REJECTED'}">
-                                                <span class="badge bg-danger">Rejected</span>
-                                            </c:when>
-                                        </c:choose>
+                                        ${req.status}
                                     </td>
                                 </tr>
                             </c:forEach>
