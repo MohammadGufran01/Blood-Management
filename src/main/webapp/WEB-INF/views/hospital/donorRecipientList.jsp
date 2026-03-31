@@ -54,10 +54,10 @@
           <thead class="table-secondary">
             <tr>
               <th>Name</th>
+              <th>Contact</th>
+              <th>Email</th>
               <th>Blood Group</th>
               <th>Units</th>
-              <th>Donation Center</th>
-              <th>Status</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -67,10 +67,11 @@
 		        <c:forEach var="donation" items="${donationReqHospital}">
 		          <tr>
 		            <td>${donation.user.name}</td>
+					<td>${donation.user.contactNo}</td>
+					<td>${donation.user.email}</td>
 		            <td>${donation.bloodGroup}</td>
 		            <td>${donation.units}</td>
-		            <td>${donation.donationCenter}</td>
-		            <td>${donation.status}</td>
+		            
 		            <td>
 		              <c:choose>
 
@@ -86,16 +87,16 @@
 		                
 		                <c:when test="${donation.status == 'ACCEPTED'}">
 		                  <span class="badge bg-success">Accepted</span>
-		                  <form action="<c:url value='/hospital/confirmDonor'/>" method="post" class="mt-1">
+		                  <form action="<c:url value='/hospital/acceptDonor'/>" method="post" class="mt-1">
 		                    <input type="hidden" name="donorId" value="${donation.id}">
-		                    <input type="hidden" name="status" value="CONFIRMED">
+		                    <input type="hidden" name="status" value="COMPLETED">
 		                    <button type="submit" class="btn btn-sm btn-primary">Confirm</button>
 		                  </form>
 		                </c:when>
 
 		               
-		                <c:when test="${donation.status == 'CONFIRMED'}">
-		                  <span class="badge bg-primary">Confirmed</span>
+		                <c:when test="${donation.status == 'COMPLETED'}">
+		                  <span class="badge bg-primary">completed</span>
 		                </c:when>
 
 		               

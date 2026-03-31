@@ -9,5 +9,5 @@ public class BloodifyApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(BloodifyApplication.class, args);
 	}			
-	
+		
 }

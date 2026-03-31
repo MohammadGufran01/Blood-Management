@@ -21,7 +21,8 @@ public class CustomErrorController implements ErrorController {
 	            if (statusCode == HttpServletResponse.SC_FORBIDDEN) {
 	                return "statusPages/403";
 	            } else if (statusCode == HttpServletResponse.SC_NOT_FOUND) {
-	                return "statusPages/404";
+	            	System.out.println("inside 404 method");
+	                return "statusPages/working";
 	            }
 	        }
 	        return "statusPages/error";

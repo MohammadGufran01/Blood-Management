@@ -29,13 +29,13 @@ public class UserController {
 	private UserService userService;
 	@Autowired
 	private DonotionRequest donationReq;
-	
-	@Autowired 
-	DonationRequestRepository	donationRequestRepository;
-	
+
 	@Autowired
-	private DonotionRequest  donotionRequest;
-		
+	DonationRequestRepository donationRequestRepository;
+
+	@Autowired
+	private DonotionRequest donotionRequest;
+
 	@Autowired
 	public void setUserService(UserService userService) {
 		this.userService = userService;
@@ -47,7 +47,7 @@ public class UserController {
 		System.out.println("Inside registration controller");
 
 		User savedUser = userService.createUser(user);
-		if(savedUser == null) {
+		if (savedUser == null) {
 			return "redirect:/auth/register";
 		}
 
@@ -83,7 +83,6 @@ public class UserController {
 			System.out.println("inside the donor controller");
 			return "redirect:/donor/bloodBankAndHospitalList";
 		}
-		
 
 		// fallback
 		redirectAttributes.addFlashAttribute("message", "User login successfully");
@@ -91,7 +90,6 @@ public class UserController {
 		return "/common/profile";
 	}
 
-	
 	@PostMapping("/common/recipientRequest")
 	public String recipientRequest(@ModelAttribute Recipient request, HttpSession session,
 			RedirectAttributes redirectAttributes
@@ -110,76 +108,30 @@ public class UserController {
 		redirectAttributes.addFlashAttribute("type", "success");
 		return "/common/profile";
 	}
-	
+
 	@PostMapping("/acceptDonor")
-	public String acceptDonor(@RequestParam("donorId") Long id ,@RequestParam("status") String status) {
-		donotionRequest.updateStatus(id,status);
-		return null;
+	public String acceptDonor(@RequestParam("donorId") Long id, @RequestParam("status") String status) {
+		donotionRequest.updateStatus(id, status);
+
+		return "/hospital/donorRecipientList";
 	}
-	
 
-	
-//	@PostMapping("/donationRequest")
-//	public String donationRequest(@ModelAttribute DonationRequest donationRequest, HttpSession session,
-//			RedirectAttributes redirectAttributes,@PathVariable("hospitalId") Long requestId) {
-//
-//		User loggedUser = (User) session.getAttribute("user");
-////		DonationRequest donaReq = 
-//		if (loggedUser == null) {
-//			return "/auth/login";
-//		}
-////		if(loggedUser.c() == "ROLE_HOSPITAL") {
-////			redirectAttributes.addAttribute("you can't donate the blood");
-////			return "/auth/hospital/dashboard";
-////		}
-//
-//		donationRequest.setUser(loggedUser);
-//
-//		userService.createDonorRequest(donationRequest);
-//		redirectAttributes.addFlashAttribute("message", "Request submitted successfully!");
-//		redirectAttributes.addFlashAttribute("type", "success");
-//		return "common/profile";
-//	}
-
-	// recipient controller
-	
-	// hospital controller for extra details
-	
-//	@PostMapping("/bloodBank/saveDetails")
-//	public String bloodBankDetails(@ModelAttribute BloodBank bloodbank, HttpSession session) {
-//		User user = (User) session.getAttribute("user");
-//		if (user == null) {
-//			return "redirect:/login";
-//		}
-//		bloodbank.setUser(user);
-//		BloodBank blooodBankDetails = userService.createBloodBank(bloodbank);
-//		if (blooodBankDetails != null) {
-//			session.setAttribute("bloodBank", blooodBankDetails);
-//			session.setAttribute("message", "detailed submited successfully");
-//		}
-//		return "home";
-//	}
-//	
 	@GetMapping("/profile")
 	public String profilePage(HttpSession session, Model model) {
-	    User user = (User) session.getAttribute("user");
+		User user = (User) session.getAttribute("user");
 
-	    if (user == null) {
-	        return "redirect:/auth/login";
-	    }
+		if (user == null) {
+			return "redirect:/auth/login";
+		}
 
-	    model.addAttribute("user", user);
+		model.addAttribute("user", user);
 
-	    // Donor-specific requests
-	    if ("ROLE_DONOR".equals(user.getRole())) {
-	        List<DonationRequest> donorRequests = donationReq.findByUserId(user);
-	        model.addAttribute("donorRequests", donorRequests);
-	    }
-	    return "common/profile"; 
+		if ("ROLE_DONOR".equals(user.getRole())) {
+			List<DonationRequest> donorRequests = donationReq.findByUserId(user);
+			model.addAttribute("donorRequests", donorRequests);
+		}
+		return "common/profile";
 	}
-	
-	
-
 
 	@GetMapping("/logout")
 	public String logout(HttpSession session) {
@@ -190,7 +142,5 @@ public class UserController {
 
 		return "home";
 	}
-	
-	
 
 }

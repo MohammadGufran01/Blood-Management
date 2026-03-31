@@ -3,10 +3,10 @@
 <!-- Hero Section -->
 <div class="row align-items-center my-5">
   <div class="col-md-6">
-    <h1 class="fw-bold" style="color:#71816d;">Welcome to LifeLinks</h1>
+    <h1 class="fw-bold" style="color:#71816d;">Welcome to LifeLink</h1>
     <p class="lead">Connecting donors, recipients, hospitals, and blood banks to save lives.</p>
     <div class="mt-4">
-      <a href="<c:url value='/donor/bloodBankAndHospital'/>" class="btn btn-bloodify me-3">Donate Now</a>
+      <a href="<c:url value='/donor/bloodBankAndHospitalList'/>" class="btn btn-bloodify me-3">Donate Now</a>
       <a href="<c:url value='/recipient/recipientForm'/>" class="btn btn-outline-dark">Request Blood</a>
     </div>
   </div>

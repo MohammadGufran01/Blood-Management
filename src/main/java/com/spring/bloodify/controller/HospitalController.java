@@ -14,7 +14,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.spring.bloodify.entities.DonationRequest;
 import com.spring.bloodify.entities.Hospital;
-import com.spring.bloodify.entities.Recipient;
 import com.spring.bloodify.entities.User;
 import com.spring.bloodify.service.AdminService;
 import com.spring.bloodify.service.BloodBankService;
@@ -34,38 +33,36 @@ public class HospitalController {
 	private HospitalService hospitalService;
 
 	@Autowired
-	private BloodBankService bloodBankService; 
-	
+	private BloodBankService bloodBankService;
+
 	@Autowired
-	private DonotionRequest  donotionRequest;
+	private DonotionRequest donotionRequest;
 
 	@Autowired
 	private UserService userService;
 
 	@GetMapping("/dashboardOrg")
-	public String hostpital(Model model , HttpSession session) {
+	public String hostpital(Model model, HttpSession session) {
 
-	    User user = (User) session.getAttribute("user");
-	    if(user == null) {
-	        return "redirect:/auth/login";
-	    }
-	    Long id = user.getId();
-	    
-	    Hospital hospital = hospitalService.findByUserId(id);
-	    
-	    session.setAttribute("hospital", hospital);
-	    
-	    
-	    model.addAttribute("hospital", hospital);
-	    model.addAttribute("hBloodBankCount", adminService.totalBloodBank());
-	    model.addAttribute("hRecipientCount", adminService.totalRecipient());
-	    model.addAttribute("hDonorCount", adminService.totalDonor());
-	    model.addAttribute("hBloodBank", hospitalService.findAllHospital());
-	    model.addAttribute("hDonationRequest", bloodBankService.getAllBloodBank());
+		User user = (User) session.getAttribute("user");
+		if (user == null) {
+			return "redirect:/auth/login";
+		}
+		Long id = user.getId();
 
-	    return "hospital/dashboard";
+		Hospital hospital = hospitalService.findByUserId(id);
+
+		session.setAttribute("hospital", hospital);
+
+		model.addAttribute("hospital", hospital);
+		model.addAttribute("hBloodBankCount", adminService.totalBloodBank());
+		model.addAttribute("hRecipientCount", adminService.totalRecipient());
+		model.addAttribute("hDonorCount", adminService.totalDonor());
+		model.addAttribute("hBloodBank", hospitalService.findAllHospital());
+		model.addAttribute("hDonationRequest", bloodBankService.getAllBloodBank());
+
+		return "hospital/dashboard";
 	}
-
 
 	@PostMapping("/saveDetails")
 	public String hostpitalDetails(@ModelAttribute Hospital hospital, HttpSession session,
@@ -85,20 +82,19 @@ public class HospitalController {
 		}
 		return "hospital/dashboard";
 	}
-	
+
 	@GetMapping("/donationRequests")
-	public String hostpitalDonationList( HttpSession session,
-			RedirectAttributes redirectAttributes
+	public String hostpitalDonationList(HttpSession session, RedirectAttributes redirectAttributes
 
 	) {
 		System.out.println("inside donation request inside hospital constroler");
 		Hospital hospital = (Hospital) session.getAttribute("hospital");
-		if(hospital == null) {
+		if (hospital == null) {
 			return "redirect:/auth/login";
 		}
 		Long id = hospital.getId();
-		
-		 List<DonationRequest> donationReq =   donotionRequest.findByDonationCenterId(id);
+
+		List<DonationRequest> donationReq = donotionRequest.findByDonationCenterId(id);
 		if (donationReq != null) {
 			session.setAttribute("donationReqHospital", donationReq);
 			redirectAttributes.addFlashAttribute("message", "Request successfully submitted");
@@ -106,8 +102,6 @@ public class HospitalController {
 		}
 		return "hospital/donorRecipientList";
 	}
-	
-	
 
 	@GetMapping("/recipientForm")
 	public String hospitalRequestForPatient() {
@@ -121,10 +115,10 @@ public class HospitalController {
 	}
 
 	@GetMapping("/recipeintAndDonor")
-	public String recipeintAndDonor(Model model , HttpSession session) {
-		Hospital  hospital = (Hospital) session.getAttribute("hospital");
+	public String recipeintAndDonor(Model model, HttpSession session) {
+		Hospital hospital = (Hospital) session.getAttribute("hospital");
 		Long id = hospital.getId();
-		
+
 		// model.addAttribute("hBloodBank",adminService.getAllBloodBank());
 		model.addAttribute("hDonationRequest", adminService.getAllDonationRequest());
 		model.addAttribute("hRecipient", adminService.getAllRecipient());
@@ -132,13 +126,14 @@ public class HospitalController {
 
 		return "/hospital/donorRecipientList";
 	}
-		
+
 	@PostMapping("/acceptDonor")
-	public String acceptDonor(@RequestParam("donorId") Long id ,@RequestParam("status") String status) {
-		donotionRequest.updateStatus(id,status);
-		return null;
+	public String acceptDonor(@RequestParam("donorId") Long id, @RequestParam("status") String status) {
+		donotionRequest.updateStatus(id, status);
+		System.out.println("inside accept donor method");
+		return "hospital/donorRecipientList";
 	}
-	
+
 //	@PostMapping("/recipientRequest")
 //	public String recipientRequest(@ModelAttribute Recipient request, HttpSession session,
 //			RedirectAttributes redirectAttributes
